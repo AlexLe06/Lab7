@@ -78,49 +78,49 @@ public class JavaApplication1 extends Application {
         
         
         PathTransition pathCircle = new PathTransition();
-        pathCircle.setDuration(Duration.millis(10000));
+        pathCircle.setDuration(Duration.millis(12000));
         pathCircle.setPath(pathDirectionCircle);
         pathCircle.setNode(circle);
         pathCircle.setOrientation(PathTransition.OrientationType.ORTHOGONAL_TO_TANGENT);
-        pathCircle.setCycleCount(Animation.INDEFINITE);
+        pathCircle.setCycleCount(1);
         pathCircle.setAutoReverse(false);
         
         
         PathTransition pathEllipse = new PathTransition();
-        pathEllipse.setDuration(Duration.millis(3000));
+        pathEllipse.setDuration(Duration.millis(2000));
         pathEllipse.setPath(line);
         pathEllipse.setNode(ellipse);
-        pathEllipse.setCycleCount(Animation.INDEFINITE);
+        pathEllipse.setCycleCount(1);
         pathEllipse.setAutoReverse(true);
         
-        FadeTransition fadeTransition = new FadeTransition(Duration.millis(1000), ellipse); 
+        FadeTransition fadeTransition = new FadeTransition(Duration.millis(3), ellipse); 
         fadeTransition.setFromValue(1);
         fadeTransition.setToValue(0);
-        fadeTransition.setCycleCount(Animation.INDEFINITE);
+        fadeTransition.setCycleCount(1);
         fadeTransition.setAutoReverse(true);
         
         
-        ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(2500), ellipse);
+        ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(2000), ellipse);
         scaleTransition.setByX(0.5);
         scaleTransition.setByY(0.5);
-        scaleTransition.setCycleCount(Animation.INDEFINITE);
+        scaleTransition.setCycleCount(1);
         scaleTransition.setAutoReverse(true);
         
-        RotateTransition rotateTransition = new RotateTransition(Duration.millis(1000), ellipse);
+        RotateTransition rotateTransition = new RotateTransition(Duration.millis(4000), ellipse);
         rotateTransition.setByAngle(360);
-        rotateTransition.setCycleCount(Animation.INDEFINITE);
+        rotateTransition.setCycleCount(1);
         rotateTransition.setAutoReverse(false);
         
-        PauseTransition pause = new PauseTransition(Duration.millis(2500));
+        PauseTransition delay1 = new PauseTransition(Duration.millis(4000));
+        delay1.setOnFinished(e -> {
+            scaleTransition.play();
+        });
         
         
         
         start.setOnMousePressed(e -> { 
             pathCircle.play();
-            pathEllipse.play();
             fadeTransition.play();
-            rotateTransition.play();
-            scaleTransition.play();
         });
         
         
