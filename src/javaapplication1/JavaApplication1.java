@@ -28,6 +28,7 @@ import javafx.scene.shape.Path;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.application.Platform;
 
 /**
  *
@@ -87,23 +88,23 @@ public class JavaApplication1 extends Application {
         
         
         PathTransition pathEllipse = new PathTransition();
-        pathEllipse.setDuration(Duration.millis(2000));
+        pathEllipse.setDuration(Duration.millis(1000));
         pathEllipse.setPath(line);
         pathEllipse.setNode(ellipse);
-        pathEllipse.setCycleCount(1);
+        pathEllipse.setCycleCount(2);
         pathEllipse.setAutoReverse(true);
         
-        FadeTransition fadeTransition = new FadeTransition(Duration.millis(3), ellipse); 
+        FadeTransition fadeTransition = new FadeTransition(Duration.millis(2000), ellipse); 
         fadeTransition.setFromValue(1);
         fadeTransition.setToValue(0);
-        fadeTransition.setCycleCount(1);
+        fadeTransition.setCycleCount(2);
         fadeTransition.setAutoReverse(true);
         
         
-        ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(2000), ellipse);
+        ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(1000), ellipse);
         scaleTransition.setByX(0.5);
         scaleTransition.setByY(0.5);
-        scaleTransition.setCycleCount(1);
+        scaleTransition.setCycleCount(2);
         scaleTransition.setAutoReverse(true);
         
         RotateTransition rotateTransition = new RotateTransition(Duration.millis(4000), ellipse);
@@ -113,29 +114,49 @@ public class JavaApplication1 extends Application {
         
         PauseTransition delay1 = new PauseTransition(Duration.millis(4000));
         delay1.setOnFinished(e -> {
+            fadeTransition.stop();
             scaleTransition.play();
         });
         
+        PauseTransition delay2 = new PauseTransition(Duration.millis(6000));
+        delay2.setOnFinished(e -> {
+            scaleTransition.stop();
+            rotateTransition.play();
+        });
         
+        PauseTransition delay3 = new PauseTransition(Duration.millis(10000));
+        delay3.setOnFinished(e -> {
+            rotateTransition.stop();
+            pathEllipse.play();
+        });
         
         start.setOnMousePressed(e -> { 
             pathCircle.play();
             fadeTransition.play();
-        });
-        
-        
-        
-        exit.setOnMousePressed(e -> {
-           pathCircle.pause(); 
-           pathEllipse.pause();
-           fadeTransition.pause();
-           scaleTransition.pause();
-           rotateTransition.pause();
-           
+            delay1.play();
+            delay2.play();
+            delay3.play();
         });
         
         reset.setOnMousePressed(e -> {
-            
+            pathCircle.stop();
+            fadeTransition.stop();
+            delay1.stop();
+            delay2.stop();
+            delay3.stop();
+            pathCircle.playFromStart();
+            fadeTransition.playFromStart();
+            delay1.playFromStart();
+            delay2.playFromStart();
+            delay3.playFromStart();
+        });
+
+        exit.setOnMousePressed(e -> {
+            pathCircle.pause();
+            fadeTransition.pause();
+            delay1.pause();
+            delay2.pause();
+            delay3.pause();
         });
         
         root.getChildren().addAll(circle, rectangle, hbox, ellipse);
